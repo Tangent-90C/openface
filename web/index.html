@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://openface.co/og-card.png?v=3" />
   <meta name="twitter:image:alt" content="OpenFace — The permanent archive for open-source AI." />
   <script src="/theme-init.js?v=40"></script>
-  <link rel="stylesheet" href="/styles.css?v=41" />
+  <link rel="stylesheet" href="/styles.css?v=42" />
 </head>
 <body>
   <!-- Clean Top Navigation -->
@@ -456,20 +456,20 @@
     </section>
 
     <!-- ==================== VIEW 6: RUN A NODE (ROLE-BASED) ==================== -->
-    <section class="view" lang="en" id="view-node">
+    <section class="view" id="view-node">
       <div class="shell page-narrow">
         <div class="page-header">
-          <h1>Run an OpenFace Node</h1>
-          <p class="muted">Pick how you want to participate — one focused guide at a time.</p>
+          <h1 data-i18n="node.title">Run an OpenFace Node</h1>
+          <p class="muted" data-i18n="node.intro">Pick how you want to participate — one focused guide at a time.</p>
         </div>
 
         <div class="role-tabs" id="node-role-tabs">
-          <button type="button" class="role-tab active" data-role="seeder">Seed Spare Disk</button>
-          <button type="button" class="role-tab" data-role="cache">Cross-Seed Weights</button>
-          <button type="button" class="role-tab" data-role="cli">Install CLI</button>
-          <button type="button" class="role-tab" data-role="mirror">Run a Mirror</button>
-          <button type="button" class="role-tab" data-role="worker">Witness Worker</button>
-          <button type="button" class="role-tab" data-role="agent">AI Agent Setup</button>
+          <button type="button" class="role-tab active" data-role="seeder" data-i18n="node.seed">Seed Spare Disk</button>
+          <button type="button" class="role-tab" data-role="cache" data-i18n="node.cache">Cross-Seed Weights</button>
+          <button type="button" class="role-tab" data-role="cli" data-i18n="node.install">Install CLI</button>
+          <button type="button" class="role-tab" data-role="mirror" data-i18n="node.mirror">Run a Mirror</button>
+          <button type="button" class="role-tab" data-role="worker" data-i18n="node.worker">Witness Worker</button>
+          <button type="button" class="role-tab" data-role="agent" data-i18n="node.agent">AI Agent Setup</button>
         </div>
 
         <div class="panel role-panel" id="node-role-panel"></div>
@@ -477,25 +477,25 @@
         <!-- Global Mirrors & Infrastructure Support -->
         <div class="card-grid-2" style="margin-top:24px;">
           <div class="panel">
-            <h3>Global Failover Mirrors &amp; Tracker</h3>
-            <p class="muted" style="margin-bottom:14px;">CLI and seeders fail over automatically across clearnet mirrors. Use the Tor v3 <code>.onion</code> endpoint for zero-DNS access.</p>
+            <h3 data-i18n="node.mirrors">Global Failover Mirrors &amp; Tracker</h3>
+            <p class="muted" style="margin-bottom:14px;"><span data-i18n="node.failover">CLI and seeders fail over automatically across clearnet mirrors. Use the Tor v3</span> <code>.onion</code> <span data-i18n="node.endpoint">endpoint for zero-DNS access.</span></p>
             <div class="infra-list">
-              <div class="infra-row"><span>Primary (Helsinki)</span><a class="text-link-sm" href="https://openface.co" target="_blank" rel="noopener">openface.co</a></div>
-              <div class="infra-row"><span>Mirror (US Chicago)</span><a class="text-link-sm" href="https://us.mirror.openface.co" target="_blank" rel="noopener">us.mirror.openface.co</a></div>
-              <div class="infra-row"><span>Mirror (NL Amsterdam)</span><a class="text-link-sm" href="https://nl.mirror.openface.co" target="_blank" rel="noopener">nl.mirror.openface.co</a></div>
-              <div class="infra-row"><span>Mirror (SE Stockholm)</span><a class="text-link-sm" href="https://se.mirror.openface.co" target="_blank" rel="noopener">se.mirror.openface.co</a></div>
+              <div class="infra-row"><span data-i18n="node.primary">Primary (Helsinki)</span><a class="text-link-sm" href="https://openface.co" target="_blank" rel="noopener">openface.co</a></div>
+              <div class="infra-row"><span data-i18n="node.us">Mirror (US Chicago)</span><a class="text-link-sm" href="https://us.mirror.openface.co" target="_blank" rel="noopener">us.mirror.openface.co</a></div>
+              <div class="infra-row"><span data-i18n="node.nl">Mirror (NL Amsterdam)</span><a class="text-link-sm" href="https://nl.mirror.openface.co" target="_blank" rel="noopener">nl.mirror.openface.co</a></div>
+              <div class="infra-row"><span data-i18n="node.se">Mirror (SE Stockholm)</span><a class="text-link-sm" href="https://se.mirror.openface.co" target="_blank" rel="noopener">se.mirror.openface.co</a></div>
               <div class="infra-row">
-                <span>Tor v3 Mirror (EU)</span>
-                <button type="button" class="copy-inline" data-copy="http://khhesi4kbuidv7rxsrvxhzfltwpfycnfhqu6ss2tlml347o7xlu5krid.onion">Copy .onion</button>
+                <span data-i18n="node.tor">Tor v3 Mirror (EU)</span>
+                <button type="button" class="copy-inline" data-copy="http://khhesi4kbuidv7rxsrvxhzfltwpfycnfhqu6ss2tlml347o7xlu5krid.onion" data-i18n="node.copyOnion">Copy .onion</button>
               </div>
               <div class="infra-row"><span>UDP Tracker (BEP-15)</span><code>udp://tracker.openface.co:6969/announce</code></div>
-              <div class="infra-row"><span>Full Catalog Snapshot</span><a class="text-link-sm" href="/api/v1/snapshot/catalog.jsonl" download="openface-catalog-snapshot.jsonl">Download JSONL →</a></div>
+              <div class="infra-row"><span data-i18n="node.snapshot">Full Catalog Snapshot</span><a class="text-link-sm" href="/api/v1/snapshot/catalog.jsonl" download="openface-catalog-snapshot.jsonl" data-i18n="node.download">Download JSONL →</a></div>
             </div>
           </div>
 
           <div class="panel" id="support-panel">
-            <h3>Sponsor &amp; Fund Infrastructure</h3>
-            <p class="muted" style="margin-bottom:14px;">No paywalls and no tokens. OpenFace stores only metadata (~$40–50/mo VPS baseline; $0/mo weight storage via P2P + WebSeeds).</p>
+            <h3 data-i18n="node.support">Sponsor &amp; Fund Infrastructure</h3>
+            <p class="muted" style="margin-bottom:14px;" data-i18n="node.cost">No paywalls and no tokens. OpenFace stores only metadata (~$40–50/mo VPS baseline; $0/mo weight storage via P2P + WebSeeds).</p>
             <div class="infra-list" id="fund-channels-list"></div>
           </div>
         </div>
@@ -528,14 +528,14 @@
   <div class="modal-backdrop hidden" id="crypto-backdrop" aria-hidden="true"></div>
   <div class="modal hidden" id="crypto-modal" role="dialog" aria-modal="true" aria-labelledby="crypto-modal-title">
     <div class="modal-head">
-      <strong id="crypto-modal-title">Crypto Donation Addresses</strong>
-      <button type="button" class="icon-btn" id="crypto-close-btn" aria-label="Close">×</button>
+      <strong id="crypto-modal-title" data-i18n="node.addresses">Crypto Donation Addresses</strong>
+      <button type="button" class="icon-btn" id="crypto-close-btn" data-i18n-aria-label="node.close" aria-label="Close">×</button>
     </div>
     <div class="modal-body" id="crypto-modal-body"></div>
   </div>
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-  <script src="/i18n.js?v=41"></script>
-  <script src="/app.js?v=41"></script>
+  <script src="/i18n.js?v=42"></script>
+  <script src="/app.js?v=42"></script>
 </body>
 </html>

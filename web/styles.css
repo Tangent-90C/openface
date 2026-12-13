@@ -1038,6 +1038,7 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
   border-radius: 8px;
 }
 
+.role-panel .segmented { flex-wrap: wrap; }
 .role-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
 .role-tab {
   background: var(--bg-elevated);
