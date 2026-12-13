@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://openface.co/og-card.png?v=3" />
   <meta name="twitter:image:alt" content="OpenFace — The permanent archive for open-source AI." />
   <script src="/theme-init.js?v=40"></script>
-  <link rel="stylesheet" href="/styles.css?v=42" />
+  <link rel="stylesheet" href="/styles.css?v=43" />
 </head>
 <body>
   <!-- Clean Top Navigation -->
@@ -196,41 +196,41 @@
     </section>
 
     <!-- ==================== VIEW 2: HF-STYLE EXPLORE (MODELS / DATASETS) ==================== -->
-    <section class="view" lang="en" id="view-explore">
+    <section class="view" id="view-explore">
       <div class="shell explore-shell">
         <button type="button" class="btn-outline mobile-filter-btn" id="mobile-filter-toggle">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
-          <span>Filters</span>
+          <span data-i18n="filter.title">Filters</span>
         </button>
 
         <!-- Left Filter Sidebar (Hugging Face Style) -->
-        <aside class="filter-sidebar" id="filter-sidebar" aria-label="Catalog filters">
+        <aside class="filter-sidebar" id="filter-sidebar" data-i18n-aria-label="filter.catalog" aria-label="Catalog filters">
           <div class="sidebar-top">
-            <strong>Filters</strong>
-            <button type="button" class="text-link-sm hidden" id="sidebar-reset-btn">Reset all</button>
+            <strong data-i18n="filter.title">Filters</strong>
+            <button type="button" class="text-link-sm hidden" id="sidebar-reset-btn" data-i18n="filter.reset">Reset all</button>
           </div>
 
           <div class="filter-group">
-            <div class="filter-label">Status</div>
+            <div class="filter-label" data-i18n="filter.status">Status</div>
             <div class="filter-options" id="filter-status">
-              <button type="button" class="filter-opt active" data-status="">All</button>
-              <button type="button" class="filter-opt" data-status="verified"><span class="dot dot-safe"></span>Verified Ready</button>
-              <button type="button" class="filter-opt" data-status="target"><span class="dot dot-warn"></span>Needs Index</button>
+              <button type="button" class="filter-opt active" data-status="" data-i18n="filter.all">All</button>
+              <button type="button" class="filter-opt" data-status="verified"><span class="dot dot-safe"></span><span data-i18n="filter.ready">Verified Ready</span></button>
+              <button type="button" class="filter-opt" data-status="target"><span class="dot dot-warn"></span><span data-i18n="card.needsIndex">Needs Index</span></button>
             </div>
           </div>
 
           <div class="filter-group">
-            <div class="filter-label">Format</div>
+            <div class="filter-label" data-i18n="filter.format">Format</div>
             <div class="filter-pills" id="filter-format">
               <button type="button" class="fpill" data-format="safetensors">Safetensors</button>
               <button type="button" class="fpill" data-format="gguf">GGUF</button>
               <button type="button" class="fpill" data-format="parquet">Parquet</button>
-              <button type="button" class="fpill" data-format="multimodal">Multimodal</button>
+              <button type="button" class="fpill" data-format="multimodal" data-i18n="home.multimodal">Multimodal</button>
             </div>
           </div>
 
           <div class="filter-group">
-            <div class="filter-label">Archive Size</div>
+            <div class="filter-label" data-i18n="filter.size">Archive Size</div>
             <div class="filter-pills" id="filter-size">
               <button type="button" class="fpill" data-size="lt10g">&lt; 10 GB</button>
               <button type="button" class="fpill" data-size="10g-50g">10–50 GB</button>
@@ -240,32 +240,32 @@
           </div>
 
           <div class="filter-group">
-            <div class="filter-label">Priority Tier</div>
+            <div class="filter-label" data-i18n="filter.tier">Priority Tier</div>
             <div class="filter-options" id="filter-tier">
-              <button type="button" class="filter-opt active" data-tier="-1">All Tiers</button>
-              <button type="button" class="filter-opt" data-tier="0">Tier 0 · Noah's Ark</button>
-              <button type="button" class="filter-opt" data-tier="1">Tier 1 · Ecosystem</button>
-              <button type="button" class="filter-opt" data-tier="2">Tier 2 · Community</button>
+              <button type="button" class="filter-opt active" data-tier="-1" data-i18n="filter.tiers">All Tiers</button>
+              <button type="button" class="filter-opt" data-tier="0" data-i18n="filter.tier0">Tier 0 · Noah's Ark</button>
+              <button type="button" class="filter-opt" data-tier="1" data-i18n="filter.tier1">Tier 1 · Ecosystem</button>
+              <button type="button" class="filter-opt" data-tier="2" data-i18n="filter.tier2">Tier 2 · Community</button>
             </div>
           </div>
 
           <div class="filter-group">
-            <div class="filter-label">Swarm Health</div>
+            <div class="filter-label" data-i18n="swarm.health">Swarm Health</div>
             <div class="filter-options" id="filter-health">
-              <button type="button" class="filter-opt active" data-health="">Any Health</button>
-              <button type="button" class="filter-opt" data-health="endangered"><span class="dot dot-danger"></span>Endangered (&lt;3)</button>
-              <button type="button" class="filter-opt" data-health="vulnerable"><span class="dot dot-warn"></span>Vulnerable (3–9)</button>
-              <button type="button" class="filter-opt" data-health="immortal"><span class="dot dot-safe"></span>Immortal (10+)</button>
+              <button type="button" class="filter-opt active" data-health="" data-i18n="filter.any">Any Health</button>
+              <button type="button" class="filter-opt" data-health="endangered"><span class="dot dot-danger"></span><span data-i18n="filter.endangered">Endangered (&lt;3)</span></button>
+              <button type="button" class="filter-opt" data-health="vulnerable"><span class="dot dot-warn"></span><span data-i18n="filter.vulnerable">Vulnerable (3–9)</span></button>
+              <button type="button" class="filter-opt" data-health="immortal"><span class="dot dot-safe"></span><span data-i18n="filter.immortal">Immortal (10+)</span></button>
             </div>
           </div>
 
           <div class="filter-group">
-            <div class="filter-label">Licenses</div>
+            <div class="filter-label" data-i18n="filter.licenses">Licenses</div>
             <div class="filter-pills" id="filter-licenses"></div>
           </div>
 
           <div class="filter-group">
-            <div class="filter-label">Popular Tags</div>
+            <div class="filter-label" data-i18n="filter.tags">Popular Tags</div>
             <div class="filter-pills" id="filter-tags"></div>
           </div>
         </aside>
@@ -274,32 +274,32 @@
         <div class="explore-main">
           <div class="explore-header">
             <div class="explore-title-row">
-              <h1 id="explore-heading">Models</h1>
+              <h1 id="explore-heading" data-i18n="nav.models">Models</h1>
               <span class="count-badge" id="explore-count">—</span>
             </div>
 
             <div class="explore-controls">
               <div class="inline-search">
                 <svg class="search-icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" inputmode="search" enterkeyhint="search" spellcheck="false" id="hero-search" placeholder="Filter by name, org, license, or tag…" autocomplete="off" />
-                <button type="button" class="clear-x hidden" id="search-clear-btn" aria-label="Clear search">×</button>
+                <input type="text" inputmode="search" enterkeyhint="search" spellcheck="false" id="hero-search" data-i18n-placeholder="filter.search" placeholder="Filter by name, org, license, or tag…" autocomplete="off" />
+                <button type="button" class="clear-x hidden" id="search-clear-btn" data-i18n-aria-label="filter.clear" aria-label="Clear search">×</button>
               </div>
 
-              <select id="sort-select" class="select-input" aria-label="Sort repositories">
-                <option value="endangered">Sort: Priority &amp; Verified</option>
-                <option value="relevance">Sort: Relevance</option>
-                <option value="size_desc">Sort: Largest</option>
-                <option value="size_asc">Sort: Smallest</option>
-                <option value="seeders_desc">Sort: Most Seeded</option>
-                <option value="recent">Sort: Recently Updated</option>
-                <option value="name_asc">Sort: Name (A–Z)</option>
+              <select id="sort-select" class="select-input" data-i18n-aria-label="sort.label" aria-label="Sort repositories">
+                <option value="endangered" data-i18n="sort.priority">Sort: Priority &amp; Verified</option>
+                <option value="relevance" data-i18n="sort.relevance">Sort: Relevance</option>
+                <option value="size_desc" data-i18n="sort.large">Sort: Largest</option>
+                <option value="size_asc" data-i18n="sort.small">Sort: Smallest</option>
+                <option value="seeders_desc" data-i18n="sort.seeders">Sort: Most Seeded</option>
+                <option value="recent" data-i18n="sort.recent">Sort: Recently Updated</option>
+                <option value="name_asc" data-i18n="sort.name">Sort: Name (A–Z)</option>
               </select>
 
-              <div class="segmented" id="layout-toggle" role="group" aria-label="Layout mode">
-                <button type="button" class="seg active" data-layout="cards" title="Card Grid">
+              <div class="segmented" id="layout-toggle" role="group" data-i18n-aria-label="results.layout" aria-label="Layout mode">
+                <button type="button" class="seg active" data-layout="cards" data-i18n-title="results.cards" title="Card Grid">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                 </button>
-                <button type="button" class="seg" data-layout="list" title="Compact List">
+                <button type="button" class="seg" data-layout="list" data-i18n-title="results.list" title="Compact List">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                 </button>
               </div>
@@ -307,21 +307,21 @@
           </div>
 
           <div class="results-bar">
-            <span class="results-summary" id="results-summary">Loading catalog…</span>
+            <span class="results-summary" id="results-summary" data-i18n="results.loading">Loading catalog…</span>
             <div class="active-chips" id="active-filter-pills"></div>
           </div>
 
           <div id="catalog-container" class="card-grid-2">
-            <div class="panel muted">Loading OpenFace catalog…</div>
+            <div class="panel muted" data-i18n="results.initial">Loading OpenFace catalog…</div>
           </div>
 
           <!-- Server-Side Pagination -->
           <div class="pagination-bar" id="pagination-bar">
             <span class="pagination-info" id="pagination-info">—</span>
-            <div class="pagination-pages" id="pagination-pages" role="navigation" aria-label="Pagination"></div>
+            <div class="pagination-pages" id="pagination-pages" role="navigation" data-i18n-aria-label="results.pagination" aria-label="Pagination"></div>
             <label class="pagination-size">
-              <span>Per page</span>
-              <select id="page-size-select" class="select-input" aria-label="Repositories per page">
+              <span data-i18n="results.perPage">Per page</span>
+              <select id="page-size-select" class="select-input" data-i18n-aria-label="results.limit" aria-label="Repositories per page">
                 <option value="25" selected>25</option>
                 <option value="50">50</option>
                 <option value="100">100</option>
@@ -333,28 +333,28 @@
     </section>
 
     <!-- ==================== VIEW 3: FULL-WIDTH REPO DETAIL PAGE ==================== -->
-    <section class="view" lang="en" id="view-repo">
+    <section class="view" id="view-repo">
       <div class="shell repo-page">
         <div class="repo-breadcrumb">
-          <button type="button" class="text-link" id="repo-back-btn">← Back to Models</button>
+          <button type="button" class="text-link" id="repo-back-btn" data-i18n="repo.models">← Back to Models</button>
         </div>
         <div id="repo-detail-root"></div>
       </div>
     </section>
 
     <!-- ==================== VIEW 4: SWARM HEALTH & PLEDGE SIMULATOR ==================== -->
-    <section class="view" lang="en" id="view-swarm">
+    <section class="view" id="view-swarm">
       <div class="shell page-narrow">
         <div class="page-header">
-          <h1>Swarm Health</h1>
-          <p class="muted">Volunteer nodes monitor replication across the catalog and automatically seed the most endangered archives within their disk cap.</p>
+          <h1 data-i18n="swarm.health">Swarm Health</h1>
+          <p class="muted" data-i18n="swarm.intro">Volunteer nodes monitor replication across the catalog and automatically seed the most endangered archives within their disk cap.</p>
         </div>
 
         <!-- Live Network Survival Breakdown -->
         <div class="panel" style="margin-bottom:24px;">
           <div class="survival-head">
-            <strong>Catalog Survival Breakdown</strong>
-            <span class="mono-sm muted" id="swarm-live-meta">Loading swarm telemetry…</span>
+            <strong data-i18n="swarm.breakdown">Catalog Survival Breakdown</strong>
+            <span class="mono-sm muted" id="swarm-live-meta" data-i18n="swarm.loading">Loading swarm telemetry…</span>
           </div>
           <div class="survival-bar">
             <div class="sbar-immortal" id="sbar-immortal" style="width:10%"></div>
@@ -362,17 +362,17 @@
             <div class="sbar-endangered" id="sbar-endangered" style="width:70%"></div>
           </div>
           <div class="survival-legend">
-            <span><i class="dot dot-safe"></i> Immortal (10+): <strong id="swarm-cnt-immortal">—</strong></span>
-            <span><i class="dot dot-warn"></i> Vulnerable (3–9): <strong id="swarm-cnt-vulnerable">—</strong></span>
-            <span><i class="dot dot-danger"></i> Endangered (&lt;3): <strong id="swarm-cnt-endangered">—</strong></span>
+            <span><i class="dot dot-safe"></i> <span data-i18n="filter.immortal">Immortal (10+)</span>: <strong id="swarm-cnt-immortal">—</strong></span>
+            <span><i class="dot dot-warn"></i> <span data-i18n="filter.vulnerable">Vulnerable (3–9)</span>: <strong id="swarm-cnt-vulnerable">—</strong></span>
+            <span><i class="dot dot-danger"></i> <span data-i18n="filter.endangered">Endangered (&lt;3)</span>: <strong id="swarm-cnt-endangered">—</strong></span>
           </div>
         </div>
 
         <!-- Clean 2-Column Storage Pledge Simulator -->
         <div class="panel pledge-grid">
           <div class="pledge-left">
-            <h2>Storage Pledge Simulator</h2>
-            <p class="muted">Pick how much spare disk to dedicate. See which endangered verified archives your node adopts immediately.</p>
+            <h2 data-i18n="swarm.simulator">Storage Pledge Simulator</h2>
+            <p class="muted" data-i18n="swarm.simInfo">Pick how much spare disk to dedicate. See which endangered verified archives your node adopts immediately.</p>
 
             <div class="pledge-pills" id="budget-buttons">
               <button type="button" class="pill-btn" data-budget="100GB">100 GB</button>
@@ -383,9 +383,9 @@
             </div>
 
             <div class="pledge-runtime-row">
-              <input type="text" id="custom-budget-input" class="mini-input" placeholder="Custom (e.g. 250GB)" aria-label="Custom storage budget" />
-              <select id="planner-region-select" class="select-input" aria-label="Seeder region">
-                <option value="global">Region: global</option>
+              <input type="text" id="custom-budget-input" class="mini-input" data-i18n-placeholder="swarm.custom" placeholder="Custom (e.g. 250GB)" data-i18n-aria-label="swarm.budget" aria-label="Custom storage budget" />
+              <select id="planner-region-select" class="select-input" data-i18n-aria-label="swarm.region" aria-label="Seeder region">
+                <option value="global" data-i18n="swarm.global">Region: global</option>
                 <option value="us-east">us-east</option>
                 <option value="us-west">us-west</option>
                 <option value="eu-central">eu-central</option>
@@ -396,16 +396,16 @@
 
             <div class="segmented" id="planner-runtime-tabs" style="margin-top:12px;">
               <button type="button" class="seg active" data-runtime="docker">Docker</button>
-              <button type="button" class="seg" data-runtime="native">Native Binary</button>
-              <button type="button" class="seg" data-runtime="watchdir">Watch-Dir</button>
+              <button type="button" class="seg" data-runtime="native" data-i18n="node.native">Native Binary</button>
+              <button type="button" class="seg" data-runtime="watchdir" data-i18n="node.watch">Watch-Dir</button>
             </div>
 
-            <p class="muted" id="planner-summary" style="font-size:0.83rem;margin:12px 0 0;">Calculating priority slice…</p>
+            <p class="muted" id="planner-summary" style="font-size:0.83rem;margin:12px 0 0;" data-i18n="swarm.calculating">Calculating priority slice…</p>
 
             <div class="code-box">
               <div class="code-box-head">
-                <span id="planner-cmd-label">Auto-Healing Docker Seeder</span>
-                <button type="button" class="copy-btn" id="copy-docker-cmd">Copy</button>
+                <span id="planner-cmd-label" data-i18n="swarm.docker">Auto-Healing Docker Seeder</span>
+                <button type="button" class="copy-btn" id="copy-docker-cmd" data-i18n="start.copy">Copy</button>
               </div>
               <pre id="seeder-docker-cmd"></pre>
             </div>
@@ -413,7 +413,7 @@
 
           <div class="pledge-right">
             <div class="pledge-preview-head">
-              <strong>Rescued Archives</strong>
+              <strong data-i18n="swarm.rescued">Rescued Archives</strong>
               <span class="mono-sm muted" id="planner-utilization">—</span>
             </div>
             <div class="rescue-list" id="planner-rescue-list"></div>
@@ -423,33 +423,33 @@
     </section>
 
     <!-- ==================== VIEW 5: ARCHIVE (WAYBACK-STYLE) ==================== -->
-    <section class="view" lang="en" id="view-archive">
+    <section class="view" id="view-archive">
       <div class="shell page-centered">
         <div class="archive-hero">
-          <h1>Archive a Hugging Face Repository</h1>
-          <p class="muted">Paste any public model or dataset URL. Witness workers stream-hash files in RAM (zero disk), verify upstream SHA-256s, sign with Ed25519, and publish the canonical <code>.torrent</code>.</p>
+          <h1 data-i18n="archive.title">Archive a Hugging Face Repository</h1>
+          <p class="muted"><span data-i18n="archive.intro">Paste any public model or dataset URL. Witness workers stream-hash files in RAM (zero disk), verify upstream SHA-256s, sign with Ed25519, and publish the canonical</span> <code>.torrent</code><span data-i18n="archive.suffix">.</span></p>
         </div>
 
         <form class="panel archive-form" id="archive-form">
           <div class="archive-input-row">
-            <input type="text" id="archive-input" placeholder="https://huggingface.co/EleutherAI/gpt-neox-20b" required />
-            <select id="archive-type" class="select-input" aria-label="Asset type">
-              <option value="model">Model</option>
-              <option value="dataset">Dataset</option>
+            <input type="text" id="archive-input" data-i18n-aria-label="archive.url" aria-label="Public repository URL" placeholder="https://huggingface.co/EleutherAI/gpt-neox-20b" required />
+            <select id="archive-type" class="select-input" data-i18n-aria-label="archive.type" aria-label="Asset type">
+              <option value="model" data-i18n="card.model">Model</option>
+              <option value="dataset" data-i18n="card.dataset">Dataset</option>
             </select>
-            <input type="text" id="archive-rev" class="rev-input" placeholder="main" aria-label="Branch or commit" />
-            <button type="submit" class="btn-primary">Enqueue</button>
+            <input type="text" id="archive-rev" class="rev-input" placeholder="main" data-i18n-aria-label="archive.rev" aria-label="Branch or commit" />
+            <button type="submit" class="btn-primary" data-i18n="archive.enqueue">Enqueue</button>
           </div>
-          <div class="form-note" id="archive-feedback"></div>
+          <div class="form-note" id="archive-feedback" role="status"></div>
         </form>
 
         <div class="panel" style="margin-top:24px;">
           <div class="queue-head">
-            <strong>Live Archival Queue</strong>
-            <span class="mono-sm muted" id="queue-count">0 jobs</span>
+            <strong data-i18n="archive.live">Live Archival Queue</strong>
+            <span class="mono-sm muted" id="queue-count" data-i18n="archive.zero">0 jobs</span>
           </div>
           <div class="queue-list" id="archive-queue-list">
-            <div class="muted" style="padding:18px 0;text-align:center;">Loading queue…</div>
+            <div class="muted" style="padding:18px 0;text-align:center;" data-i18n="archive.loading">Loading queue…</div>
           </div>
         </div>
       </div>
@@ -535,7 +535,7 @@
   </div>
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-  <script src="/i18n.js?v=42"></script>
-  <script src="/app.js?v=42"></script>
+  <script src="/i18n.js?v=43"></script>
+  <script src="/app.js?v=43"></script>
 </body>
 </html>
