@@ -1073,7 +1073,8 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
 }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
 .footer-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.footer-links { display: flex; gap: 18px; color: var(--text-secondary); flex-wrap: wrap; }
+.footer-links { display: flex; align-items: center; gap: 18px; color: var(--text-secondary); flex-wrap: wrap; }
+.footer-links .select-input { color: inherit; font: inherit; padding: 4px; }
 .footer-links a:hover { color: var(--text); }
 
 /* Lightweight Crypto Modal */
@@ -1108,18 +1109,19 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
   border-radius: 8px;
 }
 
-@media (max-width: 1220px) {
-  .nav-search-trigger { display: none; }
-}
 @media (max-width: 1080px) {
   .shell { padding: 0 32px; }
-  .github-btn { width: 34px; padding: 0; }
-  .github-btn span { display: none; }
+  .nav-search-trigger { display: none; }
 }
 @media (max-width: 960px) {
+  .github-btn { width: 34px; padding: 0; }
+  .github-btn span { display: none; }
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
   .card-grid-3 { grid-template-columns: 1fr; }
   .repo-overview-grid, .pledge-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .shell { padding: 0 24px; }
   .topbar { height: auto; padding: 10px 0; }
   .topbar-inner { flex-wrap: wrap; gap: 10px; }
   .topbar-left { display: contents; }
@@ -1134,9 +1136,6 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
     overflow-x: visible;
     gap: 4px;
   }
-}
-@media (max-width: 860px) {
-  .shell { padding: 0 24px; }
   .explore-shell { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
   .mobile-filter-btn { display: inline-flex; width: fit-content; }
   .filter-sidebar { display: none; position: static; max-height: none; padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; }
@@ -1170,7 +1169,5 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
   .file-table th, .file-table td { padding: 8px; }
 }
 @media (max-width: 460px) {
-  .topbar-right { width: 100%; }
-  .topbar-right .btn-primary { margin-left: auto; }
   .nav { display: grid; grid-template-columns: repeat(3, 1fr); }
 }
