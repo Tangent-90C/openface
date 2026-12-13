@@ -284,6 +284,13 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
   letter-spacing: -0.04em;
   line-height: 1.08;
 }
+.home-hero:lang(zh-CN) h1 {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.home-hero:lang(zh-CN) :is(h1, p) {
+  text-wrap: balance;
+}
 .home-lead {
   margin: 0 auto 10px;
   font-size: 1.02rem;
@@ -1100,19 +1107,18 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
   border-radius: 8px;
 }
 
-@media (max-width: 1080px) {
-  .shell { padding: 0 32px; }
+@media (max-width: 1220px) {
   .nav-search-trigger { display: none; }
 }
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
+  .shell { padding: 0 32px; }
   .github-btn { width: 34px; padding: 0; }
   .github-btn span { display: none; }
+}
+@media (max-width: 960px) {
   .stats-bar { grid-template-columns: repeat(2, 1fr); }
   .card-grid-3 { grid-template-columns: 1fr; }
   .repo-overview-grid, .pledge-grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 860px) {
-  .shell { padding: 0 24px; }
   .topbar { height: auto; padding: 10px 0; }
   .topbar-inner { flex-wrap: wrap; gap: 10px; }
   .topbar-left { display: contents; }
@@ -1127,6 +1133,9 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
     overflow-x: visible;
     gap: 4px;
   }
+}
+@media (max-width: 860px) {
+  .shell { padding: 0 24px; }
   .explore-shell { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
   .mobile-filter-btn { display: inline-flex; width: fit-content; }
   .filter-sidebar { display: none; position: static; max-height: none; padding: 16px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; }
@@ -1158,4 +1167,9 @@ html[data-theme="light"] .icon-btn .icon-moon { display: block; }
 @media (max-width: 560px) {
   .file-table .sha-col { display: none; }
   .file-table th, .file-table td { padding: 8px; }
+}
+@media (max-width: 460px) {
+  .topbar-right { width: 100%; }
+  .topbar-right .btn-primary { margin-left: auto; }
+  .nav { display: grid; grid-template-columns: repeat(3, 1fr); }
 }

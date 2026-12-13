@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://openface.co/og-card.png?v=3" />
   <meta name="twitter:image:alt" content="OpenFace — The permanent archive for open-source AI." />
   <script src="/theme-init.js?v=40"></script>
-  <link rel="stylesheet" href="/styles.css?v=40" />
+  <link rel="stylesheet" href="/styles.css?v=41" />
 </head>
 <body>
   <!-- Clean Top Navigation -->
@@ -36,33 +36,37 @@
     <div class="shell topbar-inner">
       <div class="topbar-left">
         <a href="#home" class="brand" data-nav="home">
-          <img src="/logo.png" alt="OpenFace logo" width="24" height="24" class="brand-logo" />
+          <img src="/logo.png" data-i18n-alt="nav.logo" alt="OpenFace logo" width="24" height="24" class="brand-logo" />
           <span>openface<span class="brand-dot">.co</span></span>
         </a>
-        <nav class="nav" role="tablist" aria-label="Primary Views">
-          <button type="button" class="nav-link active" data-nav="home" role="tab" aria-selected="true">Home</button>
-          <button type="button" class="nav-link" data-nav="models" role="tab" aria-selected="false">Models</button>
-          <button type="button" class="nav-link" data-nav="datasets" role="tab" aria-selected="false">Datasets</button>
-          <button type="button" class="nav-link" data-nav="swarm" role="tab" aria-selected="false">Swarm</button>
-          <button type="button" class="nav-link" data-nav="archive" role="tab" aria-selected="false">Archive</button>
-          <button type="button" class="nav-link" data-nav="node" role="tab" aria-selected="false">Run a Node</button>
+        <nav class="nav" role="tablist" data-i18n-aria-label="nav.primary" aria-label="Primary Views">
+          <button type="button" class="nav-link active" data-nav="home" role="tab" aria-selected="true" data-i18n="nav.home">Home</button>
+          <button type="button" class="nav-link" data-nav="models" role="tab" aria-selected="false" data-i18n="nav.models">Models</button>
+          <button type="button" class="nav-link" data-nav="datasets" role="tab" aria-selected="false" data-i18n="nav.datasets">Datasets</button>
+          <button type="button" class="nav-link" data-nav="swarm" role="tab" aria-selected="false" data-i18n="nav.swarm">Swarm</button>
+          <button type="button" class="nav-link" data-nav="archive" role="tab" aria-selected="false" data-i18n="nav.archive">Archive</button>
+          <button type="button" class="nav-link" data-nav="node" role="tab" aria-selected="false" data-i18n="nav.node">Run a Node</button>
         </nav>
       </div>
       <div class="topbar-right">
-        <button type="button" class="nav-search-trigger" id="nav-search-trigger" title="Search catalog (/)">
+        <button type="button" class="nav-search-trigger" id="nav-search-trigger" data-i18n-title="nav.searchTip" title="Search catalog (/)">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>Search…</span>
+          <span data-i18n="nav.search">Search…</span>
           <kbd>/</kbd>
         </button>
-        <a class="github-btn" href="https://github.com/openface-ai/openface" target="_blank" rel="noopener" aria-label="View OpenFace on GitHub" title="OpenFace on GitHub (MIT)">
+        <a class="github-btn" href="https://github.com/openface-ai/openface" target="_blank" rel="noopener" data-i18n-aria-label="nav.github" aria-label="View OpenFace on GitHub" data-i18n-title="nav.githubTip" title="OpenFace on GitHub (MIT)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
           <span>GitHub</span>
         </a>
+        <select id="language-select" class="select-input" data-i18n-aria-label="nav.language" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+        </select>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Switch light / dark theme">
           <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <button type="button" class="btn-primary" data-nav="node" data-role="seeder">Seed Storage</button>
+        <button type="button" class="btn-primary" data-nav="node" data-role="seeder" data-i18n="nav.seed">Seed Storage</button>
       </div>
     </div>
   </header>
@@ -72,27 +76,27 @@
     <section class="view active" id="view-home">
       <div class="home-hero">
         <div class="shell home-hero-inner">
-          <h1>The permanent archive for open-source AI.</h1>
+          <h1 data-i18n="home.hero.title">The permanent archive for open-source AI.</h1>
           <p class="home-lead">
-            Open models and datasets preserved across BitTorrent v2 swarms, HTTP WebSeeds, and drop-in <code>HF_ENDPOINT</code> mirrors.
+            <span data-i18n="home.lead">Open models and datasets preserved across BitTorrent v2 swarms, HTTP WebSeeds, and drop-in</span> <code>HF_ENDPOINT</code> <span data-i18n="home.mirrors">mirrors.</span>
           </p>
-          <p class="home-ethos">
+          <p class="home-ethos" data-i18n="home.ethos">
             MIT-licensed, non-commercial, zero central storage — anyone can mirror it.
           </p>
 
           <form class="home-search-form" id="home-search-form">
             <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" inputmode="search" enterkeyhint="search" spellcheck="false" id="home-search-input" placeholder="Search models &amp; datasets (e.g. DeepSeek, Qwen, Wikipedia, FineWeb)…" autocomplete="off" />
-            <button type="submit" class="btn-primary">Search</button>
+            <input type="text" inputmode="search" enterkeyhint="search" spellcheck="false" id="home-search-input" data-i18n-placeholder="home.placeholder" placeholder="Search models &amp; datasets (e.g. DeepSeek, Qwen, Wikipedia, FineWeb)…" autocomplete="off" />
+            <button type="submit" class="btn-primary" data-i18n="home.search">Search</button>
           </form>
 
           <div class="home-quick-links">
-            <span>Browse:</span>
-            <button type="button" class="quick-pill" data-nav="models" id="home-pill-models">Models</button>
-            <button type="button" class="quick-pill" data-nav="datasets" id="home-pill-datasets">Datasets</button>
-            <button type="button" class="quick-pill" data-jump-format="multimodal">Multimodal</button>
-            <button type="button" class="quick-pill" data-jump-format="gguf">GGUF Quants</button>
-            <button type="button" class="quick-pill" data-nav="swarm">Endangered Tier-0</button>
+            <span data-i18n="home.browse">Browse:</span>
+            <button type="button" class="quick-pill" data-nav="models" id="home-pill-models" data-i18n="nav.models">Models</button>
+            <button type="button" class="quick-pill" data-nav="datasets" id="home-pill-datasets" data-i18n="nav.datasets">Datasets</button>
+            <button type="button" class="quick-pill" data-jump-format="multimodal" data-i18n="home.multimodal">Multimodal</button>
+            <button type="button" class="quick-pill" data-jump-format="gguf" data-i18n="home.gguf">GGUF Quants</button>
+            <button type="button" class="quick-pill" data-nav="swarm" data-i18n="home.endangered">Endangered Tier-0</button>
           </div>
         </div>
       </div>
@@ -101,22 +105,22 @@
       <div class="shell">
         <div class="stats-bar">
           <div class="stat-cell">
-            <span class="stat-lbl">Verified Archives</span>
+            <span class="stat-lbl" data-i18n="stats.verified">Verified Archives</span>
             <strong class="stat-val text-safe" id="stat-verified">—</strong>
-            <span class="stat-sub" id="stat-verified-bytes">Real .torrent &amp; SHA-256</span>
+            <span class="stat-sub" id="stat-verified-bytes" data-i18n="stats.real">Real .torrent &amp; SHA-256</span>
           </div>
           <div class="stat-cell">
-            <span class="stat-lbl">Catalog</span>
+            <span class="stat-lbl" data-i18n="stats.catalog">Catalog</span>
             <strong class="stat-val" id="stat-repos">—</strong>
-            <span class="stat-sub" id="stat-breakdown">Loading…</span>
+            <span class="stat-sub" id="stat-breakdown" data-i18n="stats.loading">Loading…</span>
           </div>
           <div class="stat-cell">
-            <span class="stat-lbl">Live Swarm</span>
+            <span class="stat-lbl" data-i18n="stats.live">Live Swarm</span>
             <strong class="stat-val text-safe" id="stat-nodes">—</strong>
-            <span class="stat-sub" id="stat-queue-sub">Loading swarm…</span>
+            <span class="stat-sub" id="stat-queue-sub" data-i18n="stats.loadingSwarm">Loading swarm…</span>
           </div>
           <div class="stat-cell">
-            <span class="stat-lbl">Tier-0 Indexed</span>
+            <span class="stat-lbl" data-i18n="stats.tier0">Tier-0 Indexed</span>
             <strong class="stat-val text-safe" id="stat-coverage">—</strong>
             <div class="progress-track"><div class="progress-fill" id="stat-coverage-bar" style="width:0%"></div></div>
           </div>
@@ -126,13 +130,13 @@
         <div class="shelf-section">
           <div class="shelf-head">
             <div>
-              <h2>Featured Archives</h2>
-              <p class="muted">Flagship verified open-weight models actively swarming across the network.</p>
+              <h2 data-i18n="home.featured">Featured Archives</h2>
+              <p class="muted" data-i18n="home.featuredInfo">Flagship verified open-weight models actively swarming across the network.</p>
             </div>
-            <button type="button" class="text-link" data-nav="models">Explore all models →</button>
+            <button type="button" class="text-link" data-nav="models" data-i18n="home.explore">Explore all models →</button>
           </div>
           <div class="card-grid-2" id="home-featured-grid">
-            <div class="panel muted">Loading featured archives…</div>
+            <div class="panel muted" data-i18n="home.loadingFeatured">Loading featured archives…</div>
           </div>
         </div>
 
@@ -140,13 +144,13 @@
         <div class="shelf-section">
           <div class="shelf-head">
             <div>
-              <h2>Endangered Tier-0</h2>
-              <p class="muted">High-priority archives with the fewest active copies — pledge spare disk to rescue them.</p>
+              <h2 data-i18n="home.endangered">Endangered Tier-0</h2>
+              <p class="muted" data-i18n="home.endangeredInfo">High-priority archives with the fewest active copies — pledge spare disk to rescue them.</p>
             </div>
-            <button type="button" class="text-link" data-nav="swarm">Open Pledge Simulator →</button>
+            <button type="button" class="text-link" data-nav="swarm" data-i18n="home.pledge">Open Pledge Simulator →</button>
           </div>
           <div class="card-grid-2" id="home-endangered-grid">
-            <div class="panel muted">Loading endangered Tier-0 archives…</div>
+            <div class="panel muted" data-i18n="home.loadingEndangered">Loading endangered Tier-0 archives…</div>
           </div>
         </div>
 
@@ -154,37 +158,37 @@
         <div class="shelf-section">
           <div class="shelf-head">
             <div>
-              <h2>Get Started in Seconds</h2>
-              <p class="muted">Use OpenFace as a verified pull client, volunteer seeder, or independent mirror.</p>
+              <h2 data-i18n="start.title">Get Started in Seconds</h2>
+              <p class="muted" data-i18n="start.info">Use OpenFace as a verified pull client, volunteer seeder, or independent mirror.</p>
             </div>
           </div>
           <div class="card-grid-3">
             <div class="start-card">
-              <h3>Pull Directly to HF Cache</h3>
-              <p class="muted">SHA-256 verified BitTorrent + WebSeed downloads straight into <code>~/.cache/huggingface/hub</code> — offline ready, zero proxy.</p>
+              <h3 data-i18n="start.cache">Pull Directly to HF Cache</h3>
+              <p class="muted"><span data-i18n="start.cacheInfo">SHA-256 verified BitTorrent + WebSeed downloads straight into</span> <code>~/.cache/huggingface/hub</code><span data-i18n="start.offline"> — offline ready, zero proxy.</span></p>
               <div class="mini-code">
                 <code>openface pull --hf-cache Qwen/Qwen3-0.6B-FP8 --seed</code>
-                <button type="button" class="copy-btn" data-copy="openface pull --hf-cache Qwen/Qwen3-0.6B-FP8 --seed">Copy</button>
+                <button type="button" class="copy-btn" data-copy="openface pull --hf-cache Qwen/Qwen3-0.6B-FP8 --seed" data-i18n="start.copy">Copy</button>
               </div>
-              <button type="button" class="text-link" data-nav="node" data-role="cli">Install CLI →</button>
+              <button type="button" class="text-link" data-nav="node" data-role="cli" data-i18n="start.install">Install CLI →</button>
             </div>
             <div class="start-card">
-              <h3>Cross-Seed Existing Weights</h3>
-              <p class="muted">Share existing PirateFace, ModelScope, LM Studio, Ollama, ComfyUI, HF Cache, or NAS weights by SHA-256 with zero extra disk.</p>
+              <h3 data-i18n="start.cross">Cross-Seed Existing Weights</h3>
+              <p class="muted" data-i18n="start.crossInfo">Share existing PirateFace, ModelScope, LM Studio, Ollama, ComfyUI, HF Cache, or NAS weights by SHA-256 with zero extra disk.</p>
               <div class="mini-code">
                 <code>openface cross-seed --auto --daemon</code>
-                <button type="button" class="copy-btn" data-copy="openface cross-seed --auto --daemon">Copy</button>
+                <button type="button" class="copy-btn" data-copy="openface cross-seed --auto --daemon" data-i18n="start.copy">Copy</button>
               </div>
-              <button type="button" class="text-link" data-nav="node" data-role="cache">Cross-Seed Guide →</button>
+              <button type="button" class="text-link" data-nav="node" data-role="cache" data-i18n="start.guide">Cross-Seed Guide →</button>
             </div>
             <div class="start-card">
-              <h3>Run an Independent Mirror</h3>
-              <p class="muted">Sync the complete catalog JSONL and <code>.torrent</code> index on any small VPS or Tor <code>.onion</code>.</p>
+              <h3 data-i18n="start.mirror">Run an Independent Mirror</h3>
+              <p class="muted"><span data-i18n="start.sync">Sync the complete catalog JSONL and</span> <code>.torrent</code> <span data-i18n="start.index">index on any small VPS or Tor</span> <code>.onion</code><span data-i18n="start.onion">.</span></p>
               <div class="mini-code">
                 <code id="home-mirror-snippet">openface-api --upstream-mirror https://openface.co</code>
-                <button type="button" class="copy-btn" id="home-mirror-copy" data-copy="openface-api --upstream-mirror https://openface.co">Copy</button>
+                <button type="button" class="copy-btn" id="home-mirror-copy" data-copy="openface-api --upstream-mirror https://openface.co" data-i18n="start.copy">Copy</button>
               </div>
-              <button type="button" class="text-link" data-nav="node" data-role="mirror">Mirrors &amp; .onion info →</button>
+              <button type="button" class="text-link" data-nav="node" data-role="mirror" data-i18n="start.mirrorGuide">Mirrors &amp; .onion info →</button>
             </div>
           </div>
         </div>
@@ -192,7 +196,7 @@
     </section>
 
     <!-- ==================== VIEW 2: HF-STYLE EXPLORE (MODELS / DATASETS) ==================== -->
-    <section class="view" id="view-explore">
+    <section class="view" lang="en" id="view-explore">
       <div class="shell explore-shell">
         <button type="button" class="btn-outline mobile-filter-btn" id="mobile-filter-toggle">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
@@ -329,7 +333,7 @@
     </section>
 
     <!-- ==================== VIEW 3: FULL-WIDTH REPO DETAIL PAGE ==================== -->
-    <section class="view" id="view-repo">
+    <section class="view" lang="en" id="view-repo">
       <div class="shell repo-page">
         <div class="repo-breadcrumb">
           <button type="button" class="text-link" id="repo-back-btn">← Back to Models</button>
@@ -339,7 +343,7 @@
     </section>
 
     <!-- ==================== VIEW 4: SWARM HEALTH & PLEDGE SIMULATOR ==================== -->
-    <section class="view" id="view-swarm">
+    <section class="view" lang="en" id="view-swarm">
       <div class="shell page-narrow">
         <div class="page-header">
           <h1>Swarm Health</h1>
@@ -419,7 +423,7 @@
     </section>
 
     <!-- ==================== VIEW 5: ARCHIVE (WAYBACK-STYLE) ==================== -->
-    <section class="view" id="view-archive">
+    <section class="view" lang="en" id="view-archive">
       <div class="shell page-centered">
         <div class="archive-hero">
           <h1>Archive a Hugging Face Repository</h1>
@@ -452,7 +456,7 @@
     </section>
 
     <!-- ==================== VIEW 6: RUN A NODE (ROLE-BASED) ==================== -->
-    <section class="view" id="view-node">
+    <section class="view" lang="en" id="view-node">
       <div class="shell page-narrow">
         <div class="page-header">
           <h1>Run an OpenFace Node</h1>
@@ -504,18 +508,18 @@
       <div class="footer-left">
         <img src="/logo.png" alt="" width="18" height="18" class="brand-logo" aria-hidden="true" />
         <strong>openface.co</strong>
-        <span class="muted">· MIT Licensed · Zero central model binaries</span>
+        <span class="muted" data-i18n="footer.license">· MIT Licensed · Zero central model binaries</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/openface-ai/openface" target="_blank" rel="noopener">GitHub</a>
-        <a href="#node" data-nav="node" data-scroll="support">Donate / Sponsor</a>
-        <a href="/terms.html">Terms</a>
-        <a href="/privacy.html">Privacy</a>
-        <a href="/takedown.html">Takedown</a>
+        <a href="#node" data-nav="node" data-scroll="support" data-i18n="footer.donate">Donate / Sponsor</a>
+        <a href="/terms.html" data-i18n="footer.terms">Terms</a>
+        <a href="/privacy.html" data-i18n="footer.privacy">Privacy</a>
+        <a href="/takedown.html" data-i18n="footer.takedown">Takedown</a>
         <a href="/api/v1/stats" target="_blank">API</a>
-        <a href="/api/v1/mirrors" target="_blank">Mirrors</a>
-        <a href="http://khhesi4kbuidv7rxsrvxhzfltwpfycnfhqu6ss2tlml347o7xlu5krid.onion" target="_blank" rel="noopener" title="Zero-DNS EU Tor v3 mirror">Tor .onion</a>
-        <a href="/api/v1/snapshot/catalog.jsonl" target="_blank">Snapshot</a>
+        <a href="/api/v1/mirrors" target="_blank" data-i18n="footer.mirrors">Mirrors</a>
+        <a href="http://khhesi4kbuidv7rxsrvxhzfltwpfycnfhqu6ss2tlml347o7xlu5krid.onion" target="_blank" rel="noopener" data-i18n-title="footer.tor" title="Zero-DNS EU Tor v3 mirror">Tor .onion</a>
+        <a href="/api/v1/snapshot/catalog.jsonl" target="_blank" data-i18n="footer.snapshot">Snapshot</a>
       </div>
     </div>
   </footer>
@@ -531,6 +535,7 @@
   </div>
 
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js?v=40"></script>
+  <script src="/i18n.js?v=41"></script>
+  <script src="/app.js?v=41"></script>
 </body>
 </html>

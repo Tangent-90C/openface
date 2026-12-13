@@ -22,8 +22,9 @@ const state = {
   fetchSeq: 0,
   fetchAbort: null,
   filteredEntries: [],
-  homeFeatured: [],
-  homeEndangered: [],
+  stats: null,
+  homeFeatured: null,
+  homeEndangered: null,
   allEntries: [],
   plannerLoaded: false,
   plannerLoading: false,
@@ -59,7 +60,7 @@ const state = {
 const BUDGET_BYTES = { "50GB": 50e9, "100GB": 100e9, "250GB": 250e9, "500GB": 500e9, "2TB": 2e12, "20TB": 20e12 };
 const SIZE_LABELS = { "lt10g": "< 10 GB", "10g-50g": "10–50 GB", "50g-250g": "50–250 GB", "gt250g": "250 GB+" };
 const FORMAT_LABELS = { "gguf": "GGUF", "safetensors": "Safetensors", "parquet": "Parquet", "multimodal": "Multimodal" };
-const VERIFIED_SVG = `<svg class="verified-check" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-label="Official Org" title="Official Org"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.7 8.3-5.2 5.2a1 1 0 0 1-1.4 0l-2.8-2.8a1 1 0 1 1 1.4-1.4l2.1 2.1 4.5-4.5a1 1 0 0 1 1.4 1.4Z"/></svg>`;
+const verifiedIcon = label => `<svg class="verified-check" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-label="${label}" title="${label}"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.7 8.3-5.2 5.2a1 1 0 0 1-1.4 0l-2.8-2.8a1 1 0 1 1 1.4-1.4l2.1 2.1 4.5-4.5a1 1 0 0 1 1.4 1.4Z"/></svg>`;
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -148,7 +149,11 @@ function showToast(msg) {
   window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 2400);
 }
 
-async function copyText(text, label = "Copied to clipboard") {
+function homeText(key, fallback, ...args) {
+  return state.view === "home" ? t(key, fallback, ...args) : fallback;
+}
+
+async function copyText(text, label = homeText("toast.copied", "Copied to clipboard")) {
   const val = String(text ?? "");
   try {
     if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
@@ -175,7 +180,7 @@ async function copyText(text, label = "Copied to clipboard") {
       return;
     }
   } catch {}
-  showToast("Copy failed — select manually");
+  showToast(homeText("toast.failed", "Copy failed — select manually"));
 }
 
 /* ==================== THEME (SYSTEM + MANUAL TOGGLE) ==================== */
@@ -190,7 +195,7 @@ function applyTheme(theme, persist = true) {
   if (meta) meta.setAttribute("content", next === "light" ? "#f8f9fb" : "#09090b");
   const btn = $("#theme-toggle");
   if (btn) {
-    const label = next === "light" ? "Switch to dark theme" : "Switch to light theme";
+    const label = next === "light" ? t("nav.dark", "Switch to dark theme") : t("nav.light", "Switch to light theme");
     btn.setAttribute("aria-label", label);
     btn.setAttribute("title", label);
     btn.setAttribute("aria-pressed", String(next === "light"));
@@ -230,7 +235,7 @@ function updateDocumentTitle() {
   } else if (state.view === "node") {
     document.title = `Run a Node — ${base}`;
   } else {
-    document.title = "OpenFace — The Permanent Archive for Open-Source AI";
+    document.title = t("home.title", "OpenFace — The Permanent Archive for Open-Source AI");
   }
 }
 
@@ -459,46 +464,63 @@ async function fetchStats() {
   try {
     const res = await fetch("/api/v1/stats");
     if (!res.ok) return;
-    const st = await res.json();
-    const verified = st.verified_repos ?? 0;
-    const total = st.total_repos ?? 0;
-    const models = st.total_models ?? 0;
-    const datasets = st.total_datasets ?? 0;
-
-    $("#stat-verified").textContent = verified;
-    $("#stat-verified-bytes").textContent = verified > 0 ? `${formatBytes(st.verified_bytes)} verified (.torrent)` : "Run openface index-hf";
-    $("#stat-repos").textContent = total;
-    $("#stat-breakdown").textContent = `${models} models · ${datasets} datasets`;
-
-    const autoNodes = st.active_seed_nodes ?? 0;
-    const maxSeeders = st.max_swarm_seeders ?? 0;
-    const activeDL = st.active_swarm_leechers ?? 0;
-    const liveSeeders = Math.max(autoNodes, maxSeeders);
-    $("#stat-nodes").textContent = maxSeeders > autoNodes ? `${liveSeeders}+` : String(liveSeeders);
-    const subParts = [];
-    if (autoNodes > 0) subParts.push(`${autoNodes} auto-${autoNodes === 1 ? "node" : "nodes"}`);
-    if (activeDL > 0) subParts.push(`${activeDL} downloading`);
-    if ((st.queued_jobs ?? 0) > 0 || !subParts.length) subParts.push(`${st.queued_jobs ?? 0} queued`);
-    $("#stat-queue-sub").textContent = subParts.join(" · ");
-
-    const pct = st.tier0_coverage_pct ?? 0;
-    $("#stat-coverage").textContent = `${pct}%`;
-    $("#stat-coverage-bar").style.width = `${pct}%`;
-
-    // Swarm survival breakdown bar
-    const imm = st.immortal_count ?? 0;
-    const vul = st.vulnerable_count ?? 0;
-    const end = st.endangered_count ?? 0;
-    const sum = Math.max(1, imm + vul + end);
-    $("#swarm-cnt-immortal").textContent = imm;
-    $("#swarm-cnt-vulnerable").textContent = vul;
-    $("#swarm-cnt-endangered").textContent = end;
-    $("#sbar-immortal").style.width = `${Math.max(imm ? 3 : 0, Math.round((imm / sum) * 100))}%`;
-    $("#sbar-vulnerable").style.width = `${Math.max(vul ? 3 : 0, Math.round((vul / sum) * 100))}%`;
-    $("#sbar-endangered").style.width = `${Math.max(end ? 3 : 0, Math.round((end / sum) * 100))}%`;
-    $("#swarm-live-meta").textContent = `${verified} verified · ${autoNodes} auto-nodes · ${activeDL} active downloads`;
+    state.stats = await res.json();
+    renderStats(state.stats);
   } catch (err) {
     console.error("stats error", err);
+  }
+}
+
+function renderStats(st) {
+  const verified = st.verified_repos ?? 0;
+  const total = st.total_repos ?? 0;
+  const models = st.total_models ?? 0;
+  const datasets = st.total_datasets ?? 0;
+
+  $("#stat-verified").textContent = verified;
+  $("#stat-verified-bytes").textContent = verified > 0 ? `${formatBytes(st.verified_bytes)} ${t("stats.bytes", "verified (.torrent)")}` : t("stats.run", "Run openface index-hf");
+  $("#stat-repos").textContent = total;
+  $("#stat-breakdown").textContent = `${models} ${t("stats.models", "models")} · ${datasets} ${t("stats.datasets", "datasets")}`;
+
+  const autoNodes = st.active_seed_nodes ?? 0;
+  const maxSeeders = st.max_swarm_seeders ?? 0;
+  const activeDL = st.active_swarm_leechers ?? 0;
+  const liveSeeders = Math.max(autoNodes, maxSeeders);
+  $("#stat-nodes").textContent = maxSeeders > autoNodes ? `${liveSeeders}+` : String(liveSeeders);
+  const subParts = [];
+  if (autoNodes > 0) subParts.push(`${autoNodes} ${t("stats.nodes", autoNodes === 1 ? "auto-node" : "auto-nodes")}`);
+  if (activeDL > 0) subParts.push(`${activeDL} ${t("stats.downloads", "downloading")}`);
+  if ((st.queued_jobs ?? 0) > 0 || !subParts.length) subParts.push(`${st.queued_jobs ?? 0} ${t("stats.queued", "queued")}`);
+  $("#stat-queue-sub").textContent = subParts.join(" · ");
+
+  const pct = st.tier0_coverage_pct ?? 0;
+  $("#stat-coverage").textContent = `${pct}%`;
+  $("#stat-coverage-bar").style.width = `${pct}%`;
+
+  // Swarm survival breakdown bar
+  const imm = st.immortal_count ?? 0;
+  const vul = st.vulnerable_count ?? 0;
+  const end = st.endangered_count ?? 0;
+  const sum = Math.max(1, imm + vul + end);
+  $("#swarm-cnt-immortal").textContent = imm;
+  $("#swarm-cnt-vulnerable").textContent = vul;
+  $("#swarm-cnt-endangered").textContent = end;
+  $("#sbar-immortal").style.width = `${Math.max(imm ? 3 : 0, Math.round((imm / sum) * 100))}%`;
+  $("#sbar-vulnerable").style.width = `${Math.max(vul ? 3 : 0, Math.round((vul / sum) * 100))}%`;
+  $("#sbar-endangered").style.width = `${Math.max(end ? 3 : 0, Math.round((end / sum) * 100))}%`;
+  $("#swarm-live-meta").textContent = `${verified} verified · ${autoNodes} auto-nodes · ${activeDL} active downloads`;
+}
+
+function renderHomeShelves() {
+  if (state.homeFeatured) {
+    $("#home-featured-grid").innerHTML = state.homeFeatured.length
+      ? state.homeFeatured.map((e, i) => renderRepoCard(e, "home-feat", i, t)).join("")
+      : `<div class="panel muted">${t("home.emptyFeatured", "No verified archives yet.")}</div>`;
+  }
+  if (state.homeEndangered) {
+    $("#home-endangered-grid").innerHTML = state.homeEndangered.length
+      ? state.homeEndangered.map((e, i) => renderRepoCard(e, "home-end", i, t)).join("")
+      : `<div class="panel muted">${t("home.emptyEndangered", "No endangered Tier-0 archives.")}</div>`;
   }
 }
 
@@ -519,21 +541,17 @@ async function fetchHomeShelves() {
       for (const e of state.homeFeatured) {
         featKeys.add(`${e.manifest?.repo_type || "model"}:${String(e.manifest?.repo_id || "").toLowerCase()}`);
       }
-      $("#home-featured-grid").innerHTML = state.homeFeatured.length
-        ? state.homeFeatured.map((e, i) => renderRepoCard(e, "home-feat", i)).join("")
-        : `<div class="panel muted">No verified archives yet.</div>`;
     }
     if (endRes.ok) {
       const d = await endRes.json();
       const raw = d.items || [];
       const uniqueEnd = raw.filter((e) => !featKeys.has(`${e.manifest?.repo_type || "model"}:${String(e.manifest?.repo_id || "").toLowerCase()}`));
       state.homeEndangered = (uniqueEnd.length >= 4 ? uniqueEnd : raw).slice(0, 4);
-      $("#home-endangered-grid").innerHTML = state.homeEndangered.length
-        ? state.homeEndangered.map((e, i) => renderRepoCard(e, "home-end", i)).join("")
-        : `<div class="panel muted">No endangered Tier-0 archives.</div>`;
     }
   } catch (err) {
     console.error("home shelves error", err);
+  } finally {
+    renderHomeShelves();
   }
 }
 
@@ -660,11 +678,11 @@ function buildCLIIndexCommand(m, origin) {
   return `${tokenPrefix}openface index-hf --type ${rType} --repo ${shellQuote(m?.repo_id || "")} --tier ${tierNum}${chunkFlag} --out ./indexed\n# Authorized witness nodes can also append: --publish ${shellQuote(origin)} --sign-key witness.key`;
 }
 
-function renderRepoName(entry, asLink = false) {
+function renderRepoName(entry, asLink = false, tr = english) {
   const m = entry?.manifest || {};
   const s = String(m.repo_id || "");
   const rType = m.repo_type === "dataset" ? "dataset" : "model";
-  const check = entry?.verified_org ? VERIFIED_SVG : "";
+  const check = entry?.verified_org ? verifiedIcon(tr("card.official", "Official Org")) : "";
   const href = asLink ? buildRepoHref(m) : "";
   const idx = s.indexOf("/");
   if (idx <= 0 || idx === s.length - 1) {
@@ -678,10 +696,10 @@ function renderRepoName(entry, asLink = false) {
   const nameEl = asLink
     ? `<a class="repo-name-link" href="${escapeHTML(href)}" data-open-link="1" title="${escapeHTML(s)}">${escapeHTML(name)}</a>`
     : `<span title="${escapeHTML(s)}">${escapeHTML(name)}</span>`;
-  return `<span class="repo-id"><button type="button" class="repo-org-btn" data-org="${escapeHTML(org)}" data-repo-type="${rType}" title="Filter by ${escapeHTML(org)}">${escapeHTML(org)}</button>${check}<span class="repo-slash">/</span>${nameEl}</span>`;
+  return `<span class="repo-id"><button type="button" class="repo-org-btn" data-org="${escapeHTML(org)}" data-repo-type="${rType}" title="${tr("card.filter", "Filter by ")}${escapeHTML(org)}">${escapeHTML(org)}</button>${check}<span class="repo-slash">/</span>${nameEl}</span>`;
 }
 
-function formatEntrySummary(entry) {
+function formatEntrySummary(entry, tr = english) {
   const m = entry?.manifest || {};
   const raw = String(m.summary || "").trim();
   const low = raw.toLowerCase();
@@ -693,7 +711,7 @@ function formatEntrySummary(entry) {
     return raw;
   }
 
-  const typeLabel = m.repo_type === "dataset" ? "Dataset" : "Model";
+  const typeLabel = m.repo_type === "dataset" ? tr("card.dataset", "Dataset") : tr("card.model", "Model");
   const org = String(m.repo_id || "").includes("/") ? String(m.repo_id).split("/")[0] : "";
   const fCount = Math.max(Array.isArray(m.files) ? m.files.length : 0, Number(entry?.file_count || 0));
   const cleanTags = (m.tags || [])
@@ -703,21 +721,21 @@ function formatEntrySummary(entry) {
 
   const parts = [];
   if (entry?.subset_count > 1) {
-    parts.push(`${typeLabel} archive with ${entry.subset_count} indexed partitions`);
+    parts.push(`${typeLabel}${tr("card.partitions", ` archive with ${entry.subset_count} indexed partitions`, entry.subset_count)}`);
   } else if (m.subset) {
-    const partInfo = m.part_total > 1 ? ` (part ${m.part_index}/${m.part_total})` : "";
-    parts.push(`${typeLabel} partition ${m.subset}${partInfo}`);
+    const partInfo = m.part_total > 1 ? ` (${tr("card.part", "part")} ${m.part_index}/${m.part_total})` : "";
+    parts.push(`${typeLabel}${tr("card.partition", " partition")} ${m.subset}${partInfo}`);
   } else if (org) {
-    parts.push(`${org} ${typeLabel.toLowerCase()} archive`);
+    parts.push(`${org} ${typeLabel.toLowerCase()}${tr("card.archive", " archive")}`);
   } else {
-    parts.push(`${typeLabel} archive`);
+    parts.push(`${typeLabel}${tr("card.archive", " archive")}`);
   }
 
   if (fCount > 0) {
-    parts.push(`${fCount} verified ${fCount === 1 ? "file" : "files"}`);
+    parts.push(`${fCount} ${tr("card.files", fCount === 1 ? "verified file" : "verified files")}`);
   }
   if (m.piece_length > 0 && entry?.has_torrent_blob) {
-    parts.push(`${formatPieceSize(m.piece_length)} pieces`);
+    parts.push(`${formatPieceSize(m.piece_length)} ${tr("card.pieces", "pieces")}`);
   }
   if (cleanTags.length) {
     parts.push(cleanTags.join(", "));
@@ -725,24 +743,24 @@ function formatEntrySummary(entry) {
   return parts.join(" · ");
 }
 
-function renderOutlierChips(entry) {
+function renderOutlierChips(entry, tr = english) {
   const m = entry.manifest;
   const out = [];
   if (m.tier === 0) out.push(`<span class="chip chip-tier0">Tier 0</span>`);
   const subCount = Number(entry.subset_count) || 0;
   if (subCount > 1) {
-    out.push(`<button type="button" class="chip chip-subset chip-subset-btn" data-expand-repo="${escapeHTML(m.repo_id)}" data-expand-type="${escapeHTML(m.repo_type || "model")}" title="View all ${subCount} indexed partitions">${subCount} subsets →</button>`);
+    out.push(`<button type="button" class="chip chip-subset chip-subset-btn" data-expand-repo="${escapeHTML(m.repo_id)}" data-expand-type="${escapeHTML(m.repo_type || "model")}" title="${tr("card.viewAll", `View all ${subCount} indexed partitions`, subCount)}">${subCount} ${tr("card.subsets", "subsets")} →</button>`);
   }
   if (m.subset) {
     const pIdx = Number(m.part_index) || 0;
     const pTot = Number(m.part_total) || 0;
     const extra = pTot > 1 ? ` (${pIdx}/${pTot})` : "";
-    out.push(`<span class="chip chip-subset">subset: ${escapeHTML(m.subset)}${extra}</span>`);
+    out.push(`<span class="chip chip-subset">${tr("card.subset", "subset: ")}${escapeHTML(m.subset)}${extra}</span>`);
   }
-  if (!entry.verified_org) out.push(`<span class="chip chip-warn" title="Not on the Official Org allowlist">⚠ Unverified Org</span>`);
-  if (entryHasPickle(entry)) out.push(`<span class="chip chip-danger" title="Contains legacy PyTorch/pickle weight files">⚠ Pickle</span>`);
-  if (entryHasPythonCode(entry)) out.push(`<span class="chip chip-warn" title="Contains custom Python files (trust_remote_code)">⚠ Custom .py</span>`);
-  if (!entry.has_torrent_blob) out.push(`<span class="chip chip-warn">Needs Index</span>`);
+  if (!entry.verified_org) out.push(`<span class="chip chip-warn" title="${tr("card.unverifiedTip", "Not on the Official Org allowlist")}">⚠ ${tr("card.unverified", "Unverified Org")}</span>`);
+  if (entryHasPickle(entry)) out.push(`<span class="chip chip-danger" title="${tr("card.pickle", "Contains legacy PyTorch/pickle weight files")}">⚠ Pickle</span>`);
+  if (entryHasPythonCode(entry)) out.push(`<span class="chip chip-warn" title="${tr("card.pythonTip", "Contains custom Python files (trust_remote_code)")}">⚠ ${tr("card.python", "Custom .py")}</span>`);
+  if (!entry.has_torrent_blob) out.push(`<span class="chip chip-warn">${tr("card.needsIndex", "Needs Index")}</span>`);
   return out.join("");
 }
 
@@ -752,54 +770,54 @@ function healthDotClass(entry) {
   return entry.health === "immortal" ? "dot-safe" : entry.health === "vulnerable" ? "dot-warn" : "dot-danger";
 }
 
-function swarmStatusText(entry) {
-  if (!entry.has_torrent_blob) return "awaiting index";
+function swarmStatusText(entry, tr = english) {
+  if (!entry.has_torrent_blob) return tr("card.pending", "awaiting index");
   const dl = entry.tracker_leechers || 0;
-  const dlSuffix = dl > 0 ? ` · ${dl} dl` : "";
+  const dlSuffix = dl > 0 ? ` · ${dl} ${tr("card.downloading", "dl")}` : "";
   const syncing = entry.syncing_count || 0;
   const sh = entry.slice_health;
   if (sh && sh.total_slices > 1) {
     const effFull = Math.max(sh.full_seeders || 0, entry.seeder_count || 0);
-    if (effFull === 0 && sh.covered_slices > 0) return `${sh.covered_slices}/${sh.total_slices} slices${dlSuffix}`;
-    if (effFull > 0 && sh.partial_seeders > 0) return `${effFull} full · +${sh.partial_seeders} slice${dlSuffix}`;
+    if (effFull === 0 && sh.covered_slices > 0) return `${sh.covered_slices}/${sh.total_slices} ${tr("card.slices", "slices")}${dlSuffix}`;
+    if (effFull > 0 && sh.partial_seeders > 0) return `${effFull} ${tr("card.full", "full")} · +${sh.partial_seeders} ${tr("card.partial", "slice")}${dlSuffix}`;
   }
   const seeders = entry.seeder_count || 0;
   if (seeders === 0 && syncing > 0) {
-    return `0 seeded · ${syncing} syncing${dlSuffix}`;
+    return `0 ${tr("card.seeders", "seeded")} · ${syncing} ${tr("card.syncing", "syncing")}${dlSuffix}`;
   }
-  return seederLabel(seeders) + dlSuffix;
+  return tr("card.seederCount", seederLabel(seeders), seeders) + dlSuffix;
 }
 
-function renderActionButtons(entry, source, idx, includePull = false) {
+function renderActionButtons(entry, source, idx, includePull = false, tr = english) {
   const m = entry.manifest;
   if (entry.has_torrent_blob) {
     const tHref = `/api/v1/torrents/${encodeURIComponent(m.infohash_v2)}.torrent`;
     return `
-      <a class="act-btn" href="${tHref}" download data-stop-open="1" title="Download canonical .torrent file">.torrent</a>
-      <button type="button" class="act-btn" data-act="magnet" data-src="${source}" data-idx="${idx}">Magnet</button>
+      <a class="act-btn" href="${tHref}" download data-stop-open="1" title="${tr("card.torrent", "Download canonical .torrent file")}">.torrent</a>
+      <button type="button" class="act-btn" data-act="magnet" data-src="${source}" data-idx="${idx}">${tr("card.magnet", "Magnet")}</button>
       ${includePull ? `<button type="button" class="act-btn" data-act="pull" data-src="${source}" data-idx="${idx}">Pull</button>` : ""}
     `;
   }
   if (isHFGated(m) || isOversizedForPublicWorker(m)) {
-    return `<button type="button" class="act-btn" data-act="cli-index" data-src="${source}" data-idx="${idx}">CLI Index</button>`;
+    return `<button type="button" class="act-btn" data-act="cli-index" data-src="${source}" data-idx="${idx}">${tr("card.cli", "CLI Index")}</button>`;
   }
-  return `<button type="button" class="act-btn" data-act="queue" data-src="${source}" data-idx="${idx}">Queue Index</button>`;
+  return `<button type="button" class="act-btn" data-act="queue" data-src="${source}" data-idx="${idx}">${tr("card.queue", "Queue Index")}</button>`;
 }
 
-function renderRepoCard(entry, source, idx) {
+function renderRepoCard(entry, source, idx, tr = english) {
   const m = entry.manifest;
   return `
     <article class="repo-card" tabindex="0" data-open-src="${escapeHTML(source)}" data-open-idx="${Number(idx) || 0}">
-      <div class="repo-card-top">${renderRepoName(entry, true)}</div>
-      <div class="repo-outliers">${renderOutlierChips(entry)}</div>
-      <p class="repo-summary">${escapeHTML(formatEntrySummary(entry))}</p>
+      <div class="repo-card-top">${renderRepoName(entry, true, tr)}</div>
+      <div class="repo-outliers">${renderOutlierChips(entry, tr)}</div>
+      <p class="repo-summary">${escapeHTML(formatEntrySummary(entry, tr))}</p>
       <div class="repo-card-foot">
         <div class="meta-inline">
-          <span class="meta-item">${escapeHTML(m.license || "unknown")}</span>
+          <span class="meta-item">${escapeHTML(m.license || tr("card.unknown", "unknown"))}</span>
           <span class="meta-item">${formatBytes(m.total_size_bytes)}</span>
-          <span class="meta-item"><i class="dot ${healthDotClass(entry)}"></i> ${escapeHTML(swarmStatusText(entry))}</span>
+          <span class="meta-item"><i class="dot ${healthDotClass(entry)}"></i> ${escapeHTML(swarmStatusText(entry, tr))}</span>
         </div>
-        <div class="card-actions">${renderActionButtons(entry, source, idx, false)}</div>
+        <div class="card-actions">${renderActionButtons(entry, source, idx, false, tr)}</div>
       </div>
     </article>
   `;
@@ -1406,11 +1424,11 @@ async function queueRepoForIndexing(entry) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Queue failed");
-    showToast(`Queued ${m.repo_id} for indexing (job #${data.id})`);
+    showToast(homeText("toast.queued", `Queued ${m.repo_id} for indexing (job #${data.id})`, m.repo_id, data.id));
     fetchStats();
     fetchArchiveJobs();
   } catch (err) {
-    showToast(`Could not queue: ${err.message}`);
+    showToast(homeText("toast.error", "Could not queue: ") + err.message);
   }
 }
 
@@ -1752,7 +1770,7 @@ function wireEvents() {
     const copyEl = e.target.closest("[data-copy]");
     if (copyEl) {
       e.stopPropagation();
-      copyText(copyEl.dataset.copy, "Copied to clipboard");
+      copyText(copyEl.dataset.copy);
       return;
     }
     const expBtn = e.target.closest("button[data-expand-repo]");
@@ -1795,10 +1813,10 @@ function wireEvents() {
       const entry = lookupEntry(actBtn.dataset.src, actBtn.dataset.idx);
       if (!entry) return;
       const act = actBtn.dataset.act;
-      if (act === "magnet") copyText(entry.manifest.magnet_uri || "", `Copied Magnet URI for ${entry.manifest.repo_id}`);
+      if (act === "magnet") copyText(entry.manifest.magnet_uri || "", homeText("toast.magnet", `Copied Magnet URI for ${entry.manifest.repo_id}`, entry.manifest.repo_id));
       else if (act === "pull") copyText(buildPullCommand(entry.manifest, window.location.origin, true), `Copied pull command for ${entry.manifest.repo_id}`);
       else if (act === "queue") queueRepoForIndexing(entry);
-      else if (act === "cli-index") copyText(buildCLIIndexCommand(entry.manifest, window.location.origin), `Copied CLI index command for ${entry.manifest.repo_id}`);
+      else if (act === "cli-index") copyText(buildCLIIndexCommand(entry.manifest, window.location.origin), homeText("toast.cli", `Copied CLI index command for ${entry.manifest.repo_id}`, entry.manifest.repo_id));
       return;
     }
     const openEl = e.target.closest("[data-open-idx]");
@@ -1885,6 +1903,12 @@ function wireEvents() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  initLanguage(() => {
+    applyTheme(getCurrentTheme(), false);
+    updateDocumentTitle();
+    if (state.stats) renderStats(state.stats);
+    renderHomeShelves();
+  });
   applyTheme(getCurrentTheme(), false);
   if (window.matchMedia) {
     const mq = window.matchMedia("(prefers-color-scheme: light)");
