@@ -63,6 +63,7 @@ func main() {
 	catalogProxyURL := flag.String("catalog-proxy", "", "Optional dedicated proxy URL for OpenFace catalog API requests (env: OPENFACE_CATALOG_PROXY)")
 	webSeedProxyURL := flag.String("webseed-proxy", "", "Optional dedicated proxy URL for BEP-19 HTTP WebSeed traffic (env: OPENFACE_WEBSEED_PROXY)")
 	p2pProxyURL := flag.String("p2p-proxy", "", "Optional dedicated proxy URL for P2P tracker/peer traffic (env: OPENFACE_P2P_PROXY)")
+	proxyPeerConnections := flag.Bool("proxy-peer-connections", envBoolOr("OPENFACE_PROXY_PEER_CONNECTIONS", true), "Use the P2P proxy for outgoing TCP peer connections when supported; set false to keep HTTPS trackers proxied while connecting peers directly (env: OPENFACE_PROXY_PEER_CONNECTIONS)")
 	seedCatalog := flag.Bool("seed-catalog", envBoolOr("SEED_CATALOG", true), "Automatically fetch and seed OpenFace's P2P catalog snapshot torrent (opt-out with --seed-catalog=false or SEED_CATALOG=false)")
 	dryRun := flag.Bool("dry-run", false, "Log planned adoptions without writing files or sending heartbeats")
 	once := flag.Bool("once", false, "Run a single sync cycle and exit")
@@ -170,6 +171,7 @@ func main() {
 		CatalogProxyURL:         netCfg.Proxy.Catalog,
 		WebSeedProxyURL:         netCfg.Proxy.WebSeed,
 		P2PProxyURL:             netCfg.Proxy.P2P,
+		DisablePeerProxy:        !*proxyPeerConnections,
 		SeedCatalog:             *seedCatalog,
 		DryRun:                  *dryRun,
 	})

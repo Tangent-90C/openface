@@ -62,6 +62,9 @@ type Config struct {
 	// Mainline DHT and UDP trackers use UDP sockets directly unless DisableDHT and HTTPS-only
 	// trackers are configured.
 	ProxyURL string
+	// DisablePeerProxy keeps HTTPS tracker proxy routing while leaving outgoing TCP peer
+	// connections direct. This is useful when trackers are blocked but peers are reachable.
+	DisablePeerProxy bool
 	// WebSeedProxyURL sets a dedicated proxy for BEP-19 HTTP WebSeeds only, allowing P2P
 	// peer/DHT/tracker traffic to stay direct (split-proxy mode).
 	WebSeedProxyURL string
@@ -207,7 +210,7 @@ func NewEngine(cfg Config) (*Engine, error) {
 
 	var p2pSOCKSDial func(ctx context.Context, network, addr string) (net.Conn, error)
 	var p2pHTTPTransport *http.Transport
-	socks5P2P := false
+	peerProxyEnabled := false
 	if parsedP2PProxy != nil {
 		switch parsedP2PProxy.Scheme {
 		case "socks5", "socks5h":
@@ -219,7 +222,7 @@ func NewEngine(cfg Config) (*Engine, error) {
 			if err != nil {
 				return nil, fmt.Errorf("p2p: build tracker proxy transport: %w", err)
 			}
-			socks5P2P = true
+			peerProxyEnabled = !cfg.DisablePeerProxy
 		case "http", "https":
 			p2pHTTPTransport, err = fastfetch.NewSafeTransportWithProxy(false, p2pProxyRaw)
 			if err != nil {
@@ -274,7 +277,7 @@ func NewEngine(cfg Config) (*Engine, error) {
 	}
 	tc.LookupTrackerIp = lookupSafeTrackerIP
 
-	if socks5P2P {
+	if peerProxyEnabled {
 		// Disable default direct listen-socket peer dialers so outgoing BitTorrent peer connections
 		// route exclusively through the registered SOCKS5 TCP dialer below. Note that Mainline DHT
 		// and UDP trackers use UDP sockets directly unless DisableDHT and HTTPS trackers are set.
@@ -382,9 +385,9 @@ func NewEngine(cfg Config) (*Engine, error) {
 		disableWebSeeds: cfg.DisableWebSeeds,
 		webTransport:    webRT,
 		directP2PDial:   tc.DialForPeerConns,
-		socks5P2PActive: socks5P2P,
+		socks5P2PActive: peerProxyEnabled,
 	}
-	if socks5P2P && p2pSOCKSDial != nil {
+	if peerProxyEnabled && p2pSOCKSDial != nil {
 		cl.AddDialer(&socks5PeerDialer{
 			network:    "tcp",
 			dial:       p2pSOCKSDial,
@@ -394,7 +397,7 @@ func NewEngine(cfg Config) (*Engine, error) {
 		})
 	}
 	if padEnabled {
-		if !socks5P2P {
+		if !peerProxyEnabled {
 			// Outgoing latency-padded direct TCP dialers (IPv4 + IPv6).
 			cl.AddDialer(&delayTCPDialer{network: "tcp4", dialer: net.Dialer{Timeout: 15 * time.Second}, minD: padMin, maxD: padMax})
 			cl.AddDialer(&delayTCPDialer{network: "tcp6", dialer: net.Dialer{Timeout: 15 * time.Second}, minD: padMin, maxD: padMax})

@@ -53,6 +53,15 @@ OpenFace honors standard `HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY
 | `--catalog-proxy` | `OPENFACE_CATALOG_PROXY` | Catalog API, mirror failover, snapshots, `.torrent` metadata |
 | `--webseed-proxy` | `OPENFACE_WEBSEED_PROXY` | BEP-19 WebSeeds & Hugging Face / `--hf-mirrors` byte transfers |
 | `--p2p-proxy` | `OPENFACE_P2P_PROXY` | BitTorrent TCP peer dials & HTTPS trackers (`socks5://` / `socks5h://`) |
+| `--proxy-peer-connections` | `OPENFACE_PROXY_PEER_CONNECTIONS` | Default `true`; set `false` to keep HTTPS trackers on `--p2p-proxy` while connecting outgoing TCP peers directly |
+
+Example — keep trackers behind a SOCKS5 proxy while connecting peers directly:
+
+```bash
+openface-seeder \
+  --p2p-proxy socks5h://127.0.0.1:1080 \
+  --proxy-peer-connections=false
+```
 
 Example — proxy catalog + WebSeeds through local SOCKS5/HTTP proxy while keeping BitTorrent P2P direct:
 

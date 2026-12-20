@@ -81,6 +81,7 @@ Before selecting a path, operators typically check local OS/architecture (`uname
      - `OPENFACE_HF_MIRRORS` (`--hf-mirrors`): comma-separated untrusted HTTPS Hugging Face mirrors (e.g. `https://hf-mirror.com`; every byte still SHA-256 / BEP-52 verified)
      - `OPENFACE_EXTRA_TRACKERS` (`--extra-trackers`), `OPENFACE_TRACKERS` (`--trackers`), `OPENFACE_TRACKERS_FILE` (`--trackers-file`): append or replace public `udp://` / `https://` BitTorrent trackers
      - `OPENFACE_PROXY` (`--proxy`), `OPENFACE_CATALOG_PROXY` (`--catalog-proxy`), `OPENFACE_WEBSEED_PROXY` (`--webseed-proxy`), `OPENFACE_P2P_PROXY` (`--p2p-proxy`): global or split per-component HTTP/HTTPS/`socks5://`/`socks5h://` proxy routing (credentials redacted in logs & status)
+     - `OPENFACE_PROXY_PEER_CONNECTIONS` (`--proxy-peer-connections`): default `true`; set `false` to route HTTPS trackers through the P2P proxy while connecting outgoing TCP peers directly
 
    **NAT & Port-Forwarding Guidance:**
    - OpenFace enables automatic **UPnP** (`ENABLE_UPNP=true`) on `TORRENT_PORT` (`6881` TCP + UDP for `openface-seeder` Docker/NAS; `6883` for the `openface seed` background daemon) and supports **IPv6** out of the box.

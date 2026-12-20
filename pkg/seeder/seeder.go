@@ -95,6 +95,7 @@ type Config struct {
 	CatalogProxyURL         string          // Optional dedicated proxy URL for OpenFace catalog API fetches
 	WebSeedProxyURL         string          // Optional dedicated proxy URL for BEP-19 HTTP WebSeed fetches
 	P2PProxyURL             string          // Optional dedicated proxy URL for P2P tracker/peer traffic
+	DisablePeerProxy        bool            // Keep HTTPS tracker proxy routing while connecting TCP peers directly
 	SeedCatalog             bool            // Automatically fetch and seed /api/v1/snapshot/catalog.torrent (false default in Go struct; CLI defaults to true)
 	DryRun                  bool
 }
@@ -353,6 +354,7 @@ func NewDaemon(cfg Config) (*Daemon, error) {
 			ExtraTrackers:          extraTrackers,
 			Trackers:               trackers,
 			ProxyURL:               resolvedProxy.P2P,
+			DisablePeerProxy:       cfg.DisablePeerProxy,
 			WebSeedProxyURL:        resolvedProxy.WebSeed,
 			HFMirrors:              hfMirrors,
 		})

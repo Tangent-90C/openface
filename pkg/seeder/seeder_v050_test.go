@@ -36,6 +36,7 @@ func clearOpenFaceProxyEnv(t *testing.T) {
 		"OPENFACE_CATALOG_PROXY",
 		"OPENFACE_WEBSEED_PROXY",
 		"OPENFACE_P2P_PROXY",
+		"OPENFACE_PROXY_PEER_CONNECTIONS",
 		"OPENFACE_HF_MIRRORS",
 		"HTTP_PROXY", "http_proxy",
 		"HTTPS_PROXY", "https_proxy",

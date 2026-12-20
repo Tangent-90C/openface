@@ -95,6 +95,7 @@ func TestResolveNetworkFlagsV050(t *testing.T) {
 			"OPENFACE_CATALOG_PROXY",
 			"OPENFACE_WEBSEED_PROXY",
 			"OPENFACE_P2P_PROXY",
+			"OPENFACE_PROXY_PEER_CONNECTIONS",
 		} {
 			t.Setenv(k, "")
 		}

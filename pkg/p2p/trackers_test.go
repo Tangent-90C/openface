@@ -653,6 +653,24 @@ func TestSplitWebSeedProxyVsDirectP2PAndSOCKS5PeerDialer(t *testing.T) {
 		t.Fatalf("expected TCP peer via SOCKS5, observed: %v", socksTargets)
 	}
 
+	// 2b. Tracker-only SOCKS5 proxy mode: DisablePeerProxy keeps the SOCKS5
+	// tracker transport configured while restoring direct outgoing peer dialing.
+	engSocksDirectPeers, err := NewEngine(Config{
+		DataDir:          t.TempDir(),
+		DisableDHT:       true,
+		DisableUPnP:      true,
+		ProxyURL:         socksProxyURL,
+		DisablePeerProxy: true,
+	})
+	if err != nil {
+		t.Fatalf("NewEngine(socks5h tracker-only): %v", err)
+	}
+	defer engSocksDirectPeers.Close()
+	if !engSocksDirectPeers.directP2PDial || engSocksDirectPeers.socks5P2PActive {
+		t.Fatalf("tracker-only SOCKS5 mode must keep direct peer dialing enabled: directP2P=%v socks5P2P=%v",
+			engSocksDirectPeers.directP2PDial, engSocksDirectPeers.socks5P2PActive)
+	}
+
 	// 3. Explicit global proxy mode (both ProxyURL and WebSeedProxyURL set, as produced by
 	//    fastfetch.ResolveProxyConfig for --proxy): WebSeed DOES route through SOCKS5.
 	engBoth, err := NewEngine(Config{

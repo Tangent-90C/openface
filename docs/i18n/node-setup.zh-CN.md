@@ -83,6 +83,7 @@
      - `OPENFACE_HF_MIRRORS`（`--hf-mirrors`）：逗号分隔的非信任 HTTPS Hugging Face 镜像基地址（例如 `https://hf-mirror.com`；每个字节仍严格执行 SHA-256 / BEP-52 校验）
      - `OPENFACE_EXTRA_TRACKERS`（`--extra-trackers`）、`OPENFACE_TRACKERS`（`--trackers`）、`OPENFACE_TRACKERS_FILE`（`--trackers-file`）：追加或替换公共 `udp://` / `https://` BitTorrent Tracker
      - `OPENFACE_PROXY`（`--proxy`）、`OPENFACE_CATALOG_PROXY`（`--catalog-proxy`）、`OPENFACE_WEBSEED_PROXY`（`--webseed-proxy`）、`OPENFACE_P2P_PROXY`（`--p2p-proxy`）：全局或按组件分流的 HTTP/HTTPS/`socks5://`/`socks5h://` 代理配置（日志与状态输出中自动脱敏凭据）
+     - `OPENFACE_PROXY_PEER_CONNECTIONS`（`--proxy-peer-connections`）：默认 `true`；设为 `false` 时 HTTPS Tracker 仍走 P2P 代理，但 TCP Peer 连接直连
 
    **NAT 与端口转发指南：**
    - OpenFace 默认在 `TORRENT_PORT` 上自动开启 **UPnP**（`ENABLE_UPNP=true`；`openface-seeder` Docker/NAS 为 `6881` TCP + UDP，`openface seed` 后台进程为 `6883`），并开箱支持 **IPv6**。
